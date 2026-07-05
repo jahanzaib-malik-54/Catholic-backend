@@ -144,7 +144,29 @@ await initializeSuperAdminUser();
 app.use(helmet());
 app.use(cors(corsOptions));
 app.use(json());
-app.use('/api-docs', swaggerUi.serve, swaggerUi.setup(specs));
+
+// Swagger UI assets are loaded from a CDN instead of the local swagger-ui-dist
+// files, since Vercel's serverless bundler doesn't pick up files served
+// dynamically via express.static.
+const SWAGGER_UI_CDN = 'https://cdn.jsdelivr.net/npm/swagger-ui-dist@5.32.8';
+app.use(
+    '/api-docs',
+    helmet({
+        contentSecurityPolicy: {
+            directives: {
+                defaultSrc: ["'self'"],
+                scriptSrc: ["'self'", "'unsafe-inline'", SWAGGER_UI_CDN],
+                styleSrc: ["'self'", "'unsafe-inline'", SWAGGER_UI_CDN],
+                imgSrc: ["'self'", 'data:', SWAGGER_UI_CDN],
+            },
+        },
+    }),
+    swaggerUi.serve,
+    swaggerUi.setup(specs, {
+        customCssUrl: `${SWAGGER_UI_CDN}/swagger-ui.css`,
+        customJs: [`${SWAGGER_UI_CDN}/swagger-ui-bundle.js`, `${SWAGGER_UI_CDN}/swagger-ui-standalone-preset.js`],
+    })
+);
 
 // ********************* Routes *********************
 app.use('/auth', authRoutes);

@@ -17,7 +17,6 @@ if (missingEnvVars.length > 0) {
 export const accessTokenSecret = process.env.ACCESS_TOKEN_SECRET;
 export const refreshTokenSecret = process.env.REFRESH_TOKEN_SECRET;
 
-export const frontendResetPasswordUrl = process.env.FRONTEND_RESET_PASSWORD_URL || 'http://localhost:3000/reset-password';
 
 export const prodApiUrl = process.env.PROD_API_URL || '';
 export const devApiUrl = process.env.DEV_API_URL || `http://localhost:${process.env.PORT || 4000}`;

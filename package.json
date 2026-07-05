@@ -1,0 +1,41 @@
+{
+    "name": "catholic-community-server",
+    "version": "1.0.0",
+    "description": "Authentication backend for the Catholic Community website",
+    "main": "index.js",
+    "type": "module",
+    "scripts": {
+        "start": "nodemon index.js",
+        "dev": "env-cmd -f .env.development nodemon index.js",
+        "lint": "eslint .",
+        "lint:fix": "eslint . --fix",
+        "format": "prettier --write ."
+    },
+    "keywords": [],
+    "author": "",
+    "license": "ISC",
+    "dependencies": {
+        "bcryptjs": "^2.4.3",
+        "cors": "^2.8.5",
+        "dotenv": "^16.4.5",
+        "env-cmd": "^10.1.0",
+        "express": "^4.21.1",
+        "express-rate-limit": "^7.4.1",
+        "helmet": "^8.0.0",
+        "joi": "^17.13.3",
+        "joi-to-swagger": "^6.2.0",
+        "jsonwebtoken": "^9.0.2",
+        "mongoose": "^8.8.0",
+        "nodemailer": "^9.0.3",
+        "nodemon": "^3.1.7",
+        "swagger-jsdoc": "^6.3.0",
+        "swagger-ui-express": "^5.0.1"
+    },
+    "devDependencies": {
+        "@eslint/js": "^9.16.0",
+        "eslint": "^9.16.0",
+        "eslint-config-prettier": "^9.1.0",
+        "eslint-plugin-prettier": "^5.2.1",
+        "prettier": "^3.4.2"
+    }
+}

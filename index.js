@@ -148,16 +148,17 @@ app.use(json());
 // Swagger UI assets are loaded from a CDN instead of the local swagger-ui-dist
 // files, since Vercel's serverless bundler doesn't pick up files served
 // dynamically via express.static.
-const SWAGGER_UI_CDN = 'https://cdn.jsdelivr.net/npm/swagger-ui-dist@5.32.8';
+const SWAGGER_UI_CDN_ORIGIN = 'https://cdn.jsdelivr.net';
+const SWAGGER_UI_CDN = `${SWAGGER_UI_CDN_ORIGIN}/npm/swagger-ui-dist@5.32.8`;
 app.use(
     '/api-docs',
     helmet({
         contentSecurityPolicy: {
             directives: {
                 defaultSrc: ["'self'"],
-                scriptSrc: ["'self'", "'unsafe-inline'", SWAGGER_UI_CDN],
-                styleSrc: ["'self'", "'unsafe-inline'", SWAGGER_UI_CDN],
-                imgSrc: ["'self'", 'data:', SWAGGER_UI_CDN],
+                scriptSrc: ["'self'", "'unsafe-inline'", SWAGGER_UI_CDN_ORIGIN],
+                styleSrc: ["'self'", "'unsafe-inline'", SWAGGER_UI_CDN_ORIGIN],
+                imgSrc: ["'self'", 'data:', SWAGGER_UI_CDN_ORIGIN],
             },
         },
     }),
